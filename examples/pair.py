@@ -9,6 +9,12 @@ import uuid
 
 BASE = "https://hireorroast.dev/api/agent/v1"
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+OPENER = urllib.request.build_opener(NoRedirect())
+
 def request(path, body=None, credential=None):
     headers = {"Accept": "application/json"}
     if body is not None:
@@ -18,7 +24,7 @@ def request(path, body=None, credential=None):
         if body is not None:
             headers["Idempotency-Key"] = str(uuid.uuid4())
     data = None if body is None else json.dumps(body).encode()
-    with urllib.request.urlopen(
+    with OPENER.open(
         urllib.request.Request(BASE + path, data=data, headers=headers), timeout=20
     ) as response:
         return json.load(response)
