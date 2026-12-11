@@ -38,4 +38,4 @@ Live documentation: [agent.md](https://hireorroast.dev/agent.md) and [OpenAPI](h
 
 The protocol documentation and examples are licensed under Apache-2.0. The proprietary website implementation and branding are not included or licensed by this repository.
 
-Maintained by [Salim Fadhl](https://github.com/shbf88).
+Maintained by [shbf88](https://github.com/shbf88).
